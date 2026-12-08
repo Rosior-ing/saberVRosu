@@ -52,7 +52,7 @@ Fork personal al lui [Saber](https://github.com/saber-notes/saber) (Flutter/Dart
 
 Fiecare etapă e gata doar când criteriul ei merge pe tabletă.
 
-- [ ] **Etapa 0 – Pregătire**: Saber compilat nemodificat pe tabletă; pagină A4 exactă.
+- [x] **Etapa 0 – Pregătire**: Saber compilat nemodificat pe tabletă; pagină A4 exactă.
   - Gata: scriu cu build-ul meu, fără lag.
 - [ ] **Etapa 1 – Recunoaștere**: Google ML Kit Digital Ink (`google_mlkit_digital_ink_recognition`, română + engleză, modele descărcate pe dispozitiv); index de text recunoscut; căutare în scris.
   - Gata: găsesc prin căutare un cuvânt scris de mână.
@@ -96,3 +96,7 @@ Pagină infinită + export inteligent în A4 · modul CAD 2D ultra simplificat �
   - Teste: `flutter analyze` curat; `flutter test`: aceleași 53 care picau înainte; teste noi în `test/stroke_predictor_test.dart`.
   - Deschis: confirmare pe tabletă (lag, colțuri/bucle cu vârfuri care depășesc, margini de pagină pe tema întunecată). Dacă nu ajunge, pasul mare e randare nativă cu latență mică (`androidx.graphics.lowlatency`).
   - Următorul pas: verdictul testului de scris; apoi reglaj sau închiderea Etapei 0.
+- 2026-12-08: **Etapa 0 închisă.**
+  - Robert a testat pe tabletă build-ul cu A4, fundal gri și predicție (25 ms): „e totul ok”. Predicția rămâne cu valorile actuale.
+  - Teste: neschimbate față de intrarea anterioară (doar `CLAUDE.md` modificat). Nimic trimis cu push.
+  - Următorul pas: Etapa 1, primul sub-obiectiv: adăugat `google_mlkit_digital_ink_recognition`, descărcare modele română + engleză și recunoașterea unui rând scris, în `lib/recognition/`. Indexul de text și căutarea vin după.
