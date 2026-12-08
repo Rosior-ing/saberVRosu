@@ -8,28 +8,28 @@ void main() {
     const normalize = EditorPage.normalizePageSize;
 
     test('portrait A4', () {
-      expect(normalize(1, 1.4), MatchesSize(1000, 1400));
+      expect(normalize(210, 297), MatchesSize(1000, 1414.2));
     });
     test('landscape A4', () {
-      expect(normalize(1.4, 1), MatchesSize(1400, 1000));
+      expect(normalize(297, 210), MatchesSize(1414.2, 1000));
     });
 
     test('square', () {
-      expect(normalize(100, 100), MatchesSize(1183.2, 1183.2));
+      expect(normalize(100, 100), MatchesSize(1189.2, 1189.2));
     });
 
     test('landscape 16:9', () {
-      expect(normalize(16, 9), MatchesSize(1577.6, 887.4));
+      expect(normalize(16, 9), MatchesSize(1585.6, 891.9));
     });
     test('portrait 9:16', () {
-      expect(normalize(9, 16), MatchesSize(887.4, 1577.6));
+      expect(normalize(9, 16), MatchesSize(891.9, 1585.6));
     });
 
     test('tall portrait', () {
-      expect(normalize(1, 3), MatchesSize(683.1, 2049.4));
+      expect(normalize(1, 3), MatchesSize(686.6, 2059.8));
     });
     test('very tall portrait', () {
-      expect(normalize(1, 5), MatchesSize(529.2, 2645.8));
+      expect(normalize(1, 5), MatchesSize(531.8, 2659.1));
     });
 
     test('zero', () {

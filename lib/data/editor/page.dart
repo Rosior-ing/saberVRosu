@@ -18,7 +18,8 @@ typedef CanvasKey = GlobalKey<State<InnerCanvas>>;
 
 class EditorPage extends ChangeNotifier implements HasSize {
   static const double defaultWidth = 1000;
-  static const double defaultHeight = defaultWidth * 1.4;
+  /// A4 paper has an aspect ratio of 1:√2.
+  static const double defaultHeight = defaultWidth * sqrt2;
   static const defaultSize = Size(defaultWidth, defaultHeight);
   static const _defaultArea = defaultWidth * defaultHeight;
 
