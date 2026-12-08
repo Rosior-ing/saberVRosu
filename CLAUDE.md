@@ -47,13 +47,12 @@ Fork personal al lui [Saber](https://github.com/saber-notes/saber) (Flutter/Dart
 | Pagină | A4 exact implicit |
 | Sincronizare | Nextcloud păstrat, opțional; fără el totul e local |
 | Interfață | Română |
-| Buton lateral stilou | Ținut apăsat = lasso, dacă tableta îl raportează |
 
 ## Etapele versiunii 1
 
 Fiecare etapă e gata doar când criteriul ei merge pe tabletă.
 
-- [ ] **Etapa 0 – Pregătire**: Saber compilat nemodificat pe tabletă; pagină A4 exactă; test buton lateral stilou (`MotionEvent.BUTTON_STYLUS_PRIMARY`).
+- [ ] **Etapa 0 – Pregătire**: Saber compilat nemodificat pe tabletă; pagină A4 exactă.
   - Gata: scriu cu build-ul meu, fără lag.
 - [ ] **Etapa 1 – Recunoaștere**: Google ML Kit Digital Ink (`google_mlkit_digital_ink_recognition`, română + engleză, modele descărcate pe dispozitiv); index de text recunoscut; căutare în scris.
   - Gata: găsesc prin căutare un cuvânt scris de mână.
@@ -82,3 +81,11 @@ Pagină infinită + export inteligent în A4 · modul CAD 2D ultra simplificat �
   - Capcane: testele rescriu sfârșiturile de linie în README-uri, `pubspec.yaml`, `version.dart` și altele (`git restore`). Fișierele `*/flutter/generated_plugin*` și `GeneratedPluginRegistrant.swift` apar modificate de dinainte; nu le comite.
   - Deschis: test de lag pe tabletă (scris rapid, scris cu zoom, pagină plină, respingerea palmei); avertismente la build despre versiunea Kotlin (2.4.10 → 2.4.20) și două pluginuri cu KGP, deocamdată inofensive. Skill-ul `inchide-sesiune` e în `.claude/skills/inchide-sesiune/SKILL.md`.
   - Următorul pas: după confirmarea testului de lag, pagina A4 exactă (`lib/data/editor/page.dart`), apoi testul butonului lateral.
+- 2026-12-08: **Etapa 0 – marginile paginii pe tema întunecată.**
+  - Test pe tabletă (Robert): zoom, pagină plină și respingerea palmei ok. Lag la scrisul rapid, prezent și în „aplicația mare” (presupus: Saber oficial). Marginile paginii negre nu se vedeau pe fundal negru, iar liniile începute în afara paginii se pierdeau.
+  - Făcut: fundal gri (`kDarkBackdropColor`) în spatele paginilor, doar pe tema întunecată, în `lib/components/canvas/canvas_gesture_detector.dart`. Neverificat încă pe tabletă.
+  - Decizie: stiloul nu are buton lateral; funcția și testul sunt scoase din plan.
+  - Teste: `flutter analyze` curat. `test/editor_zoom_test.dart` + `test/sbn_test.dart`: 17 pică, aceleași cu și fără modificare.
+  - Capcane: testele golden creează `test/failures/` (se șterge). `Colors` e ambiguu în fișierele care importă `vector_math` (`hide Colors`).
+  - Deschis: lagul (n-am găsit în `lib/` sau `android/` nimic despre rata de refresh sau predicția stiloului; de verificat la câți Hz rulează ecranul în timpul scrisului). Pagina A4 încă nefăcută.
+  - Următorul pas: investigarea lagului, apoi pagina A4 (1000 × 1414).

@@ -14,7 +14,7 @@ import 'package:saber/data/extensions/change_notifier_extensions.dart';
 import 'package:saber/data/extensions/matrix4_extensions.dart';
 import 'package:saber/data/prefs.dart';
 import 'package:saber/pages/editor/editor.dart';
-import 'package:vector_math/vector_math_64.dart';
+import 'package:vector_math/vector_math_64.dart' hide Colors;
 
 class CanvasGestureDetector extends StatefulWidget {
   new({
@@ -74,6 +74,8 @@ class CanvasGestureDetector extends StatefulWidget {
 
   static const kMinScale = 0.3;
   static const kMaxScale = 10.0;
+
+  static const kDarkBackdropColor = Color(0xFF303030);
 
   static double getTopOfPage({
     required int pageIndex,
@@ -476,53 +478,66 @@ class CanvasGestureDetectorState extends State<CanvasGestureDetector> {
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.sizeOf(context);
 
+    // In the dark theme, pages are black: use a grey backdrop to show their edges
+    final backdropColor = Theme.of(context).brightness == .dark
+        ? CanvasGestureDetector.kDarkBackdropColor
+        : Colors.transparent;
+
     return Stack(
       children: [
-        Listener(
-          onPointerDown: _listenerPointerEvent,
-          onPointerMove: _listenerPointerEvent,
-          onPointerUp: _listenerPointerUpEvent,
-          onPointerHover: _listenerPointerHoverEvent,
-          child: GestureDetector(
-            child: LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints containerBounds) {
-                this.containerBounds = containerBounds;
+        ColoredBox(
+          color: backdropColor,
+          child: Listener(
+            onPointerDown: _listenerPointerEvent,
+            onPointerMove: _listenerPointerEvent,
+            onPointerUp: _listenerPointerUpEvent,
+            onPointerHover: _listenerPointerHoverEvent,
+            child: GestureDetector(
+              child: LayoutBuilder(
+                builder:
+                    (BuildContext context, BoxConstraints containerBounds) {
+                      this.containerBounds = containerBounds;
 
-                return InteractiveCanvasViewer.builder(
-                  minScale: zoomLockedValue ?? CanvasGestureDetector.kMinScale,
-                  maxScale: zoomLockedValue ?? CanvasGestureDetector.kMaxScale,
-                  panEnabled: !singleFingerPanLock,
-                  panAxis: axisAlignedPanLock ? .aligned : .free,
+                      return InteractiveCanvasViewer.builder(
+                        minScale:
+                            zoomLockedValue ?? CanvasGestureDetector.kMinScale,
+                        maxScale:
+                            zoomLockedValue ?? CanvasGestureDetector.kMaxScale,
+                        panEnabled: !singleFingerPanLock,
+                        panAxis: axisAlignedPanLock ? .aligned : .free,
 
-                  // Smoother scrolling fling gesture than the default
-                  interactionEndFrictionCoefficient: 0.1,
+                        // Smoother scrolling fling gesture than the default
+                        interactionEndFrictionCoefficient: 0.1,
 
-                  // we need a non-zero boundary margin so we can zoom out
-                  // past the size of the page (for minScale < 1)
-                  boundaryMargin: .symmetric(
-                    vertical: 0,
-                    horizontal: screenSize.width * 2,
-                  ),
+                        // we need a non-zero boundary margin so we can zoom out
+                        // past the size of the page (for minScale < 1)
+                        boundaryMargin: .symmetric(
+                          vertical: 0,
+                          horizontal: screenSize.width * 2,
+                        ),
 
-                  transformationController: widget._transformationController,
+                        transformationController:
+                            widget._transformationController,
 
-                  isDrawGesture: widget.isDrawGesture,
-                  onInteractionEnd: widget.onInteractionEnd,
-                  onDrawStart: widget.onDrawStart,
-                  onDrawUpdate: widget.onDrawUpdate,
-                  onDrawEnd: widget.onDrawEnd,
+                        isDrawGesture: widget.isDrawGesture,
+                        onInteractionEnd: widget.onInteractionEnd,
+                        onDrawStart: widget.onDrawStart,
+                        onDrawUpdate: widget.onDrawUpdate,
+                        onDrawEnd: widget.onDrawEnd,
 
-                  builder: (BuildContext context, Quad viewport) {
-                    return _PagesBuilder(
-                      pages: widget.pages,
-                      pageBuilder: widget.pageBuilder,
-                      placeholderPageBuilder: widget.placeholderPageBuilder,
-                      boundingBox: _axisAlignedBoundingBox(viewport),
-                      containerWidth: containerBounds.maxWidth,
-                    );
-                  },
-                );
-              },
+                        builder: (BuildContext context, Quad viewport) {
+                          return _PagesBuilder(
+                            pages: widget.pages,
+                            pageBuilder: widget.pageBuilder,
+                            placeholderPageBuilder:
+                                widget.placeholderPageBuilder,
+                            boundingBox: _axisAlignedBoundingBox(viewport),
+                            containerWidth: containerBounds.maxWidth,
+                          );
+                        },
+                      );
+                    },
+              ),
             ),
           ),
         ),
