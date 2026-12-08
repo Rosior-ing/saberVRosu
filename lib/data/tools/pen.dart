@@ -8,6 +8,7 @@ import 'package:saber/data/tools/_tool.dart';
 import 'package:saber/data/tools/highlighter.dart';
 import 'package:saber/data/tools/pencil.dart';
 import 'package:saber/i18n/strings.g.dart';
+import 'package:saber/ink/stroke_predictor.dart';
 import 'package:sbn/tool_id.dart';
 
 class Pen extends Tool {
@@ -89,11 +90,13 @@ class Pen extends Tool {
       page: page,
       toolId: toolId,
     );
+    StrokePredictor.instance.reset();
     onDragUpdate(position, pressure);
   }
 
   void onDragUpdate(Offset position, double? pressure) {
     currentStroke?.addPoint(position, pressure);
+    StrokePredictor.instance.addSample(position);
   }
 
   Stroke? onDragEnd() {

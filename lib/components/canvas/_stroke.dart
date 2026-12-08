@@ -22,6 +22,7 @@ class Stroke {
 
   bool get isEmpty => points.isEmpty;
   int get length => points.length;
+  double? get lastPressure => points.lastOrNull?.pressure;
 
   int pageIndex;
   HasSize page;

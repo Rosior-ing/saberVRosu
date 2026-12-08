@@ -14,6 +14,7 @@ import 'package:saber/data/tools/highlighter.dart';
 import 'package:saber/data/tools/laser_pointer.dart';
 import 'package:saber/data/tools/select.dart';
 import 'package:saber/data/tools/shape_pen.dart';
+import 'package:saber/ink/predicted_stroke.dart';
 
 class CanvasPainter extends CustomPainter {
   const new({
@@ -175,7 +176,7 @@ class CanvasPainter extends CustomPainter {
     }
 
     // Current stroke always uses high quality
-    canvas.drawPath(currentStroke!.highQualityPath, paint);
+    canvas.drawPath(withPrediction(currentStroke!).highQualityPath, paint);
   }
 
   void _drawLaserStroke(Canvas canvas, LaserStroke stroke) {

@@ -89,3 +89,10 @@ Pagină infinită + export inteligent în A4 · modul CAD 2D ultra simplificat �
   - Capcane: testele golden creează `test/failures/` (se șterge). `Colors` e ambiguu în fișierele care importă `vector_math` (`hide Colors`).
   - Deschis: lagul (n-am găsit în `lib/` sau `android/` nimic despre rata de refresh sau predicția stiloului; de verificat la câți Hz rulează ecranul în timpul scrisului). Pagina A4 încă nefăcută.
   - Următorul pas: investigarea lagului, apoi pagina A4 (1000 × 1414).
+- 2026-12-08: **Etapa 0 – pagină A4 și lag la scrisul rapid.**
+  - Făcut: pagina implicită e 1000 × 1000·√2 (notițele vechi își păstrează `w`/`h`). Predicție de vârf doar la afișare: `lib/ink/stroke_predictor.dart` (viteza din ultimele 30 ms, orizont 25 ms, max 40 unități) și `lib/ink/predicted_stroke.dart` (copie a liniei curente prelungită). Legături mici în `pen.dart`, `canvas_gesture_detector.dart` (timpul evenimentului), `_canvas_painter.dart`, `_stroke.dart`.
+  - Aflat: ecranul are un singur mod de 90 Hz, deja activ (nu rata de refresh e cauza). Impeller Vulkan activ. `streamline` 0,5 mută capătul liniei doar 57% spre ultimul punct. Lagul există și în Saber oficial. Latența nu a fost măsurată.
+  - Reglaj: `--dart-define=STROKE_PREDICTION_MS=0` oprește predicția; altă valoare schimbă orizontul.
+  - Teste: `flutter analyze` curat; `flutter test`: aceleași 53 care picau înainte; teste noi în `test/stroke_predictor_test.dart`.
+  - Deschis: confirmare pe tabletă (lag, colțuri/bucle cu vârfuri care depășesc, margini de pagină pe tema întunecată). Dacă nu ajunge, pasul mare e randare nativă cu latență mică (`androidx.graphics.lowlatency`).
+  - Următorul pas: verdictul testului de scris; apoi reglaj sau închiderea Etapei 0.
