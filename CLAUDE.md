@@ -80,5 +80,5 @@ Pagină infinită + export inteligent în A4 · modul CAD 2D ultra simplificat �
   - Fișiere: doar `CLAUDE.md`; niciun cod modificat.
   - Teste: `flutter analyze` curat. `flutter test` pe Windows, pe cod nemodificat: 53 pică (majoritatea diferențe de pixeli în teste golden, plus o cale de fișier și un fișier blocat la ștergere) – **punctul de referință**.
   - Capcane: testele rescriu sfârșiturile de linie în README-uri, `pubspec.yaml`, `version.dart` și altele (`git restore`). Fișierele `*/flutter/generated_plugin*` și `GeneratedPluginRegistrant.swift` apar modificate de dinainte; nu le comite.
-  - Deschis: test de lag pe tabletă (scris rapid, scris cu zoom, pagină plină, respingerea palmei); avertismente la build despre versiunea Kotlin (2.4.10 → 2.4.20) și două pluginuri cu KGP, deocamdată inofensive; `inchide-sesiune-SKILL.md` e în rădăcină, nu în `.claude/skills/inchide-sesiune/SKILL.md`.
+  - Deschis: test de lag pe tabletă (scris rapid, scris cu zoom, pagină plină, respingerea palmei); avertismente la build despre versiunea Kotlin (2.4.10 → 2.4.20) și două pluginuri cu KGP, deocamdată inofensive. Skill-ul `inchide-sesiune` e în `.claude/skills/inchide-sesiune/SKILL.md`.
   - Următorul pas: după confirmarea testului de lag, pagina A4 exactă (`lib/data/editor/page.dart`), apoi testul butonului lateral.
